@@ -74,20 +74,30 @@ nav a.l:hover{color:var(--ink)}
 .soc a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;color:var(--dim);border-radius:4px}
 .soc a:hover{color:var(--ink);background:var(--panel)}
 .soc svg{width:20px;height:20px}
-.nova{background:var(--red);color:#fff}
-.nova .tag{color:#fff;opacity:.85}
+.nova{--ne-navy:#0d1222;--ne-teal:#10a0be;--ne-pink:#d4246a;background:radial-gradient(1200px 500px at 85% -10%,rgba(16,160,190,.28),transparent 60%),radial-gradient(800px 400px at 0% 110%,rgba(212,36,106,.22),transparent 60%),var(--ne-navy);color:#fff}
+.nova .brand{display:flex;align-items:center;gap:16px}.nova .brand img{width:64px;height:64px;flex:none}
+.nova h2{letter-spacing:.02em}.nova h2 b{font-weight:700}.nova h2 i{font-style:normal;font-weight:400;letter-spacing:.18em;font-size:.6em;display:block;margin-top:2px;color:var(--ne-teal)}
+.nova .tag{color:var(--ne-pink);opacity:1}
 .nova p{max-width:52ch;margin:10px 0 0;color:#fff;opacity:.92}
 .plugs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:8px}
-.plug{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:14px 14px 20px;color:#fff}
+.plug{background:rgba(255,255,255,.04);border:1px solid rgba(16,160,190,.35);border-radius:6px;padding:14px 14px 20px;color:#fff}
 .plug .shot{margin-bottom:16px;border-radius:4px}
 .plug h3,.plug p,.plug a{margin-inline:6px}
 .plug h3{font-size:22px}
 .plug p{font-size:15px;margin:8px 6px 12px}
 .plug a{font-weight:600;color:#fff;text-decoration:underline;display:inline-block}
+.soonwrap{grid-column:1/-1;margin-top:28px}
+.soonh{font-size:18px;margin:0 0 12px;color:var(--ne-teal)}
+.soongrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.soon{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.03);border:1px dashed rgba(212,36,106,.5);border-radius:6px;padding:10px}
+.soon img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:3px;flex:none;filter:saturate(.85)}
+.soon span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ne-pink)}
+.soon h4{margin:2px 0 2px;font-size:15px}
+.soon p{margin:0!important;font-size:13px;line-height:1.35;opacity:.85}
 .novagrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
 .nova .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-.nova .btn{background:#fff;color:#141416}
-.nova .btn.ghost{background:transparent;color:#fff}
+.nova .btn{background:var(--ne-teal);color:#fff}.nova .btn:hover{background:#0c8aa4}
+.nova .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.nova .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ne-pink)}
 
 .own{background:#0b0c10;color:#f4f4f2}
 .own .head p{color:#b9bab6}
@@ -165,7 +175,7 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
 <section class="band nova" id="nova"><div class="wrap novagrid">
   <div>
     <span class="tag">My store</span>
-    <h2>Nova Electron</h2>
+    <div class="brand"><img src="img/nova-mark.png" alt="" width="64" height="64"><h2><b>NOVA</b><i>ELECTRON</i></h2></div>
     <p>Unreal Engine plugins and tools I publish on Fab, with a Discord server for support and updates.</p>
   </div>
   <div class="cta">
@@ -175,7 +185,7 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
   <div class="plugs">
     <div class="plug"><div class="shot slides"><img loading="lazy" src="img/sis-1.jpg" alt="Smart Inventory System store images: backpack grid, item fragments, layouts, equipment, drag and drop UI, multiplayer" class="on"><img loading="lazy" src="img/sis-2.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-3.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-4.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-5.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-6.jpg" alt="" aria-hidden="true"><div class="dots"><button type="button" aria-label="Image 1 of 6" aria-current="true"></button><button type="button" aria-label="Image 2 of 6"></button><button type="button" aria-label="Image 3 of 6"></button><button type="button" aria-label="Image 4 of 6"></button><button type="button" aria-label="Image 5 of 6"></button><button type="button" aria-label="Image 6 of 6"></button></div></div><h3>Smart Inventory System</h3><p>Server-authoritative inventory and equipment for Blueprints and C++: data-driven items, grid and Tetris-style layouts, equip and swap with animations, looting, crafting, saving and CommonUI drag-and-drop widgets.</p><a href="https://fab.com/s/9fc6afdf5791">View on Fab</a></div>
     <div class="plug"><div class="shot slides"><img loading="lazy" src="img/smui-1.jpg" alt="Smart Modular UI store images: settings, widgets, graphics menu, loading screens, platforms" class="on"><img loading="lazy" src="img/smui-2.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-3.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-4.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-5.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-6.jpg" alt="" aria-hidden="true"><div class="dots"><button type="button" aria-label="Image 1 of 6" aria-current="true"></button><button type="button" aria-label="Image 2 of 6"></button><button type="button" aria-label="Image 3 of 6"></button><button type="button" aria-label="Image 4 of 6"></button><button type="button" aria-label="Image 5 of 6"></button><button type="button" aria-label="Image 6 of 6"></button></div></div><h3>Smart Modular UI</h3><p>Builds on Common UI with runtime styling from Data Assets and Gameplay Tags, tag-based menu stacks, ready-made settings menus, compass, radar and world markers, plus pop-ups, notifications and chat.</p><a href="https://fab.com/s/45b80a6e0a1c">View on Fab</a></div>
-  </div>
+  </div><div class="soonwrap"><h3 class="soonh">Coming soon</h3><div class="soongrid"><div class="soon"><img loading="lazy" src="img/soon-eos.jpg" alt=""><div><span>Coming soon</span><h4>Smart EOS</h4><p>Login, sessions, invites, friends and dedicated servers, ready to use.</p></div></div><div class="soon"><img loading="lazy" src="img/soon-eos-interfaces.jpg" alt=""><div><span>Coming soon</span><h4>Smart EOS Interfaces</h4><p>Every EOS and engine online interface as async Blueprint nodes, events and logs.</p></div></div><div class="soon"><img loading="lazy" src="img/soon-eos-systems.jpg" alt=""><div><span>Coming soon</span><h4>Smart EOS Systems</h4><p>Party, matchmaking, chat, voice, stats and store, each as its own module.</p></div></div></div></div>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
