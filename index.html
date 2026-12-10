@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Alzari portfolio</title>
+<meta name="claude:search" content="A one-page portfolio for a freelance Unreal Engine developer. It shows client game projects, a personal battle royale game gallery as large screenshots with the systems built for each, a list of recent gameplay systems, skills, rates and contact details. Dark game-screenshot hero with a clean light body, like a developer showreel page.">
+<meta name="description" content="Freelance Unreal Engine developer: gameplay systems in C++ and Blueprints, UI, animation, multiplayer and UEFN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a working developer's showreel: confident, specific, not flashy
+   IDEA a game's level-select screen: each project is a large shot you pick, with its build sheet beside it
+   PICTURE the drift race screenshot full-bleed as the hero, name and numbers set in its dark lower corner
+   COLOUR white ground, near-black ink, one racing red accent from the tuning menu; night = graphite
+   TYPE Chakra Petch (HUD lettering) for titles + Inter for text
+   LAYOUT hero band full width; work as alternating shot + build sheet rows; phone stacks shot then sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--panel:light-dark(#f3f3f1,#1a1b1e);--ink:light-dark(#141416,#ecebe7);--dim:light-dark(#5b5d63,#a2a4aa);--line:light-dark(#dcdcd8,#2c2e33);--red:light-dark(#d4202c,#ff4550);--onred:#fff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Chakra Petch',Inter,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:19px;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--dim);font-weight:500}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:4px;background:var(--red);color:var(--onred);font-weight:600;text-decoration:none;border:0;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.hero{position:relative;background:#0b0c10;color:#f4f4f2;min-height:min(84svh,760px);display:grid;align-items:end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,12,.92) 0%,rgba(8,9,12,.7) 38%,rgba(8,9,12,.05) 70%),linear-gradient(0deg,rgba(8,9,12,.85) 0%,transparent 45%)}
+.hero .in{position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(40px,6vw,68px);max-width:12ch}
+.hero p.lede{font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:#d6d6d2;margin:18px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:clamp(32px,5vw,56px);max-width:720px;border-radius:4px;overflow:hidden}
+.stats div{background:rgba(10,11,14,.82);padding:14px 16px}
+.stats b{display:block;font:700 clamp(26px,3vw,34px)/1 'Chakra Petch',sans-serif;white-space:nowrap}
+.stats span{font-size:13px;color:#b9bab6}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--dim);max-width:52ch;margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding-block:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.proj:nth-child(even) .shot{order:2}
+.shot{border-radius:6px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
+.shot img{width:100%;height:100%;object-fit:cover}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin:10px 0 14px}
+.meta span{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red)}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin:4px 0}
+.note{font-size:13px;color:var(--dim);margin:14px 0 0}
+.alt{background:var(--panel)}
+.own{background:#0b0c10;color:#f4f4f2}
+.own .head p{color:#b9bab6}
+.gal{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.own .shot{background:#1a1b1e}
+.feat{margin:0 0 20px;padding-left:18px;color:#d6d6d2}
+.feat li{margin:6px 0}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:16/10;min-height:44px}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-pressed=true]{border-color:var(--red)}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}}
+
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--line)}
+.row .yr{font:700 15px 'Chakra Petch',sans-serif;color:var(--red);white-space:nowrap;padding-top:2px}
+.row h3{font-size:19px;line-height:1.25}
+.row p{grid-column:2;margin:0;color:var(--dim);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:6px;padding:20px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{margin:0;color:var(--dim);font-size:15px}
+.terms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:start}
+.rate{font:700 clamp(56px,8vw,88px)/1 'Chakra Petch',sans-serif;color:var(--red)}
+.rate small{font-size:.35em;color:var(--dim);margin-left:4px}
+.terms ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.terms li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line)}
+.terms li::before{content:counter(s);font:700 20px 'Chakra Petch',sans-serif;color:var(--red)}
+.terms li b{display:block}
+.terms li span{color:var(--dim);font-size:15px}
+.contact{background:#0b0c10;color:#f4f4f2}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact p{color:#c4c5c1;max-width:44ch}
+.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.mail code{font:500 17px Inter,sans-serif;overflow-wrap:anywhere}
+.links{display:grid;gap:0}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.18);text-decoration:none;font-weight:600}
+.links a span{color:#9fa09c;font-weight:400}
+.links a:hover span{color:#fff}
+footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px);border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.proj,.terms,.contact .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}nav a.l{display:none}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:minmax(0,1fr)}.hero::after{background:linear-gradient(0deg,rgba(8,9,12,.95) 0%,rgba(8,9,12,.75) 60%,rgba(8,9,12,.3) 100%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Mohammed Alzari</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#pidr">PIDR</a>
+  <a class="l" href="#systems">Systems</a>
+  <a class="l" href="#rates">Rates</a>
+  <a class="btn" href="#contact">Hire me</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <img src="img/race-drift.jpg" alt="Drift race gameplay with a custom speedometer HUD, from a client racing game">
+  <div class="in band"><div class="wrap">
+    <h1>Unreal Engine gameplay systems, built to ship.</h1>
+    <p class="lede">Freelance Unreal developer. I build vehicles, weapons, AI, UI and multiplayer in C++ and Blueprints, with documented agreements and work synced to GitHub.</p>
+    <div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#work">See the work</a></div>
+    <div class="stats">
+      <div><b>6+</b><span>years in Unreal</span></div>
+      <div><b>60+</b><span>jobs delivered</span></div>
+      <div><b>28+</b><span>clients</span></div>
+      <div><b>$30</b><span>per hour</span></div>
+    </div>
+  </div></div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Client projects, each shown with the systems I built for it. Art assets on most were supplied by the client; the gameplay, UI and code are mine.</p></div>
+  <div id="projects"></div>
+</div></section>
+
+<section class="band own" id="pidr"><div class="wrap">
+  <div class="head"><h2>Before freelancing: PIDR</h2><p>My own multiplayer battle royale, a third-person shooter I built solo over about three years while learning Unreal. Most of my gameplay toolkit comes from it.</p></div>
+  <div class="gal">
+    <div class="main shot"><img id="gmain" src="img/pidr-forest.jpg" alt="Armed player in a forest with ammo counter, health bar and zone minimap"></div>
+    <div class="side">
+      <ul class="feat">
+        <li>Drive, swim and shoot across one large island map</li>
+        <li>Weapons with fire modes, scopes and attachments, plus inventory</li>
+        <li>Lobby with store, missions and character select</li>
+        <li>Multiplayer through Epic Online Services, with AI players</li>
+        <li>Full settings: graphics, audio, sensitivity and key rebinding</li>
+      </ul>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="systems"><div class="wrap">
+  <div class="head"><h2>Recent systems</h2><p>Work from 2023 to 2026, mostly in C++, for studios and solo developers.</p></div>
+  <div class="sys" id="sys"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>What I work on</h2></div>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<section class="band alt" id="rates"><div class="wrap terms">
+  <div>
+    <h2>Rates</h2>
+    <p class="rate">$30<small>/hour</small></p>
+    <p style="color:var(--dim);margin:8px 0 0">Fixed-price quotes for scoped systems. Payment via PayPal, half before and half on delivery for fixed jobs.</p>
+  </div>
+  <ol>
+    <li><div><b>Scope in writing</b><span>Every job starts with a short agreement doc: features, price and payment plan.</span></div></li>
+    <li><div><b>Work in your repo</b><span>Progress is pushed to GitHub so you can review as it lands.</span></div></li>
+    <li><div><b>Hand-off you can maintain</b><span>Clean C++ and Blueprints, with notes on how the system fits together.</span></div></li>
+    <li><div><b>Paid work only</b><span>I don't take revenue-share projects.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Have a system that needs building?</h2>
+    <p>Send a short description of your project and what you need. I usually reply within a day.</p>
+    <div class="mail"><code id="email">md.alzari.business@gmail.com</code><button class="btn" id="copy" type="button">Copy email</button><a class="btn ghost" href="mailto:md.alzari.business@gmail.com">Email me</a></div>
+  </div>
+  <div class="links">
+    <a href="https://github.com/md-alzari">GitHub <span>md-alzari</span></a>
+    <a href="https://fab.com/sellers/NovaElectron">Fab store <span>NovaElectron</span></a>
+    <a href="https://dev.epicgames.com/community/profile/nmPw/md.alzari">Epic Developer Community <span>md.alzari</span></a>
+  </div>
+</div></section>
+<footer><div class="wrap">Mohammed Alzari · Unreal Engine developer · Alexandria, Egypt · Remote</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const projects=[
+ {img:'race-drift.jpg',alt:'Race game tuning and drift gameplay',tag:'Racing · PC and mobile',title:'Race Game',meta:['23 days','2022'],pts:['Vehicle physics with a dedicated drift mode and race AI','Tuning garage: body parts, colours and stickers','Full menu flow, graphics settings and mobile touch controls'],note:'Most art assets supplied by the client.'},
+ {img:'metahuman.jpg',alt:'MetaHuman character editor with face and body sliders',tag:'Character systems',title:'MetaHuman Character Customization',meta:['16 days','2023'],pts:['Per-bone size sliders for face and body','Hair style swapping and hair material colour','Orbit camera tuned for the customization menu'],note:'Some UI assets supplied by the client.'},
+ {img:'pipe.jpg',alt:'Pipe building system connecting spline pipes between sockets',tag:'Building tools',title:'Pipe Creator',meta:['2022 to 2023'],pts:['Spline-mesh pipes that route cleanly in full 3D','Sockets the player places and links together','Spawn, move, rotate and release controls with debug view']},
+ {img:'fighting.jpg',alt:'Two fighters mid-combat with health and stamina bars',tag:'Combat',title:'Fighting Game',meta:['2022 to 2023'],pts:['Combo system with finishing moves','Character select, health and round timer HUD','Main menu, settings and finish screen'],note:'Prototype stage; art assets supplied by the client.'},
+ {img:'plane.jpg',alt:'Flight game corridor with score and energy HUD',tag:'Flight',title:'Plane Game',meta:['8 days','2022'],pts:['Flight controls with checkpoints and scoring','Save game and an access-key gate','Settings, main menu and in-game HUD'],note:'Some assets supplied by the client.'},
+ {img:'zombie.jpg',alt:'Third-person shooter with wave counter and control overlay',tag:'Shooter',title:'Zombie Shooter',meta:['Personal project'],pts:['Zombie AI in timed waves with score and kills','Firearms with ADS, fire modes and inventory','Third-person locomotion on ALS v4']},
+ {img:'controlrig.jpg',alt:'Control rig stretching a mannequin arm to a target',tag:'UEFN · Animation',title:'Arms Stretching Control Rig',meta:['7 days','2024'],pts:['UEFN control rig that stretches the arms toward the hands','Hands can lock onto an object in the world']},
+ {img:'interactive-ui.jpg',alt:'3D widget pointing a label at a target object',tag:'UI',title:'Interactive 3D Widget',meta:['5 days','2023'],pts:['World-space label attached to any object','Text position computed from camera angle and distance']}
+];
+const systems=[
+ ['2024 to 2025','Foliage interaction in C++','Skeletal-mesh foliage that bends to players, rebuilt in C++ with multiplayer replication, PCG support and interaction sound.'],
+ ['2023 to 2025','Helicopter combat suite','Movement, a C++ weapon system, AI troop deployment, unit formations and a command tree UI for a military sim.'],
+ ['2025','Compass and markers','C++ compass HUD with world markers for an open-world project.'],
+ ['2026','YouTube Playables ports','Five casual games ported to YouTube Playables, then a full remake of one of them.'],
+ ['2024 to 2025','Horror gameplay systems','Two rounds of horror mechanics, interaction and inventory work for an indie title.'],
+ ['2025','RPG battle system','Turn-based combat loop with its battle UI.'],
+ ['2023 and 2025','Multiplayer with EOS','Epic Online Services login, sessions and matchmaking debugging.'],
+ ['2026','Vertex animation for UEFN','Baked animations to VAT and swapped the UEFN player for a custom mesh driven by them.']
+];
+const skills=[
+ ['C++ and Blueprints','Clean, documented code; Blueprint to C++ ports; optimization and packaging for PC, console and mobile.'],
+ ['Gameplay systems','Player, vehicles, weapons, AI, inventory, combat, interaction and flight.'],
+ ['Multiplayer','Epic Online Services integration and network replication.'],
+ ['UI and UX','UMG menus, HUDs, 3D widgets and game settings frameworks.'],
+ ['Animation','Retargeting, Control Rig, animation blueprints and Motion Matching.'],
+ ['UEFN and visuals','UEFN, materials, landscapes, graphics settings and MetaHumans.']
+];
+document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div class="shot"><img loading="lazy" src="img/${esc(p.img)}" alt="${esc(p.alt)}"></div><div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><div class="meta">${p.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.note?`<p class="note">${esc(p.note)}</p>`:''}</div></article>`).join('');
+document.getElementById('sys').innerHTML=systems.map(([y,t,d])=>`<div class="row"><span class="yr">${esc(y)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+document.getElementById('skills').innerHTML=skills.map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+const shots=[['pidr-forest.jpg','Armed player in a forest with ammo counter, health bar and zone minimap'],['pidr-lobby.jpg','Lobby with store, inventory, settings and map select'],['pidr-map.jpg','Overhead view of the island battle royale map'],['pidr-vehicles.jpg','Parked vehicles ready to drive, with weapon HUD'],['pidr-interior.jpg','Lit interior corridor inside a map building'],['pidr-settings.jpg','Settings menu with sensitivity sliders per scope']];
+const gm=document.getElementById('gmain'),th=document.getElementById('thumbs');
+th.innerHTML=shots.map(([f,a],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(a)}" data-i="${i}"><img loading="lazy" src="img/${esc(f)}" alt=""></button>`).join('');
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [f,a]=shots[+b.dataset.i];gm.src='img/'+f;gm.alt=a;th.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('email').textContent);copy.textContent='Copied';}catch(e){copy.textContent='Select the address to copy';}setTimeout(()=>{copy.textContent='Copy email';},1600);});
+}
+</script>
+</body>
+</html>
