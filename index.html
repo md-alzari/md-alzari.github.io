@@ -60,6 +60,9 @@ nav a.l:hover{color:var(--ink)}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red)}
 .proj ul{margin:0;padding-left:18px}
 .proj li{margin:4px 0}
+.vid{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--red);text-decoration:none}
+.vid::before{content:"";width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:8px}
+.vid:hover{text-decoration:underline}
 .note{font-size:13px;color:var(--dim);margin:14px 0 0}
 .alt{background:var(--panel)}
 .own{background:#0b0c10;color:#f4f4f2}
@@ -151,6 +154,7 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
         <li>Full settings: graphics, audio, sensitivity and key rebinding</li>
       </ul>
       <div class="thumbs" id="thumbs"></div>
+      <a class="vid" href="https://youtu.be/bS7Byl9GhfY">Watch the gameplay video</a>
     </div>
   </div>
 </div></section>
@@ -187,10 +191,13 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
     <div class="mail"><span class="ch">Email</span><code id="email">md.alzari.business@gmail.com</code><button class="btn ghost" data-copy="email" type="button">Copy email</button></div>
   </div>
   <div class="links">
+    <a href="https://www.youtube.com/@md.alzari">YouTube <span>Project videos</span></a>
     <a href="https://github.com/md-alzari">GitHub <span>Code and tools</span></a>
     <a href="https://fab.com/sellers/NovaElectron">Fab store <span>NovaElectron</span></a>
     <a href="https://dev.epicgames.com/community/profile/nmPw/md.alzari">Epic Developer Community <span>Profile</span></a>
-    <a href="https://discord.com/app">Discord <span>md.alzari</span></a>
+    <a href="https://discord.gg/Ka3EqJcPq5">Discord server <span>Join</span></a>
+    <a href="https://instagram.com/md.alzari">Instagram <span>@md.alzari</span></a>
+    <a href="https://x.com/md__alzari">X <span>@md__alzari</span></a>
   </div>
 </div></section>
 <footer><div class="wrap">Mohammed · Unreal Engine developer · Alexandria, Egypt · Remote</div></footer>
@@ -199,11 +206,11 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const projects=[
- {img:'race-drift.jpg',alt:'Race game tuning and drift gameplay',tag:'Racing · PC and mobile',title:'Race Game',meta:['23 days','2022'],pts:['Vehicle physics with a dedicated drift mode and race AI','Tuning garage: body parts, colours and stickers','Full menu flow, graphics settings and mobile touch controls'],note:'Most art assets supplied by the client.'},
- {img:'metahuman.jpg',alt:'MetaHuman character editor with face and body sliders',tag:'Character systems',title:'MetaHuman Character Customization',meta:['16 days','2023'],pts:['Per-bone size sliders for face and body','Hair style swapping and hair material colour','Orbit camera tuned for the customization menu'],note:'Some UI assets supplied by the client.'},
+ {img:'race-drift.jpg',alt:'Race game tuning and drift gameplay',tag:'Racing · PC and mobile',title:'Race Game',video:'https://youtu.be/pVWY7Y2pdOg',meta:['23 days','2022'],pts:['Vehicle physics with a dedicated drift mode and race AI','Tuning garage: body parts, colours and stickers','Full menu flow, graphics settings and mobile touch controls'],note:'Most art assets supplied by the client.'},
+ {img:'metahuman.jpg',alt:'MetaHuman character editor with face and body sliders',tag:'Character systems',title:'MetaHuman Character Customization',video:'https://youtu.be/ZxH6s2SeueM',meta:['16 days','2023'],pts:['Per-bone size sliders for face and body','Hair style swapping and hair material colour','Orbit camera tuned for the customization menu'],note:'Some UI assets supplied by the client.'},
  {img:'pipe.jpg',alt:'Pipe building system connecting spline pipes between sockets',tag:'Building tools',title:'Pipe Creator',meta:['2022 to 2023'],pts:['Spline-mesh pipes that route cleanly in full 3D','Sockets the player places and links together','Spawn, move, rotate and release controls with debug view']},
  {img:'fighting.jpg',alt:'Two fighters mid-combat with health and stamina bars',tag:'Combat',title:'Fighting Game',meta:['2022 to 2023'],pts:['Combo system with finishing moves','Character select, health and round timer HUD','Main menu, settings and finish screen'],note:'Prototype stage; art assets supplied by the client.'},
- {img:'plane.jpg',alt:'Flight game corridor with score and energy HUD',tag:'Flight',title:'Plane Game',meta:['8 days','2022'],pts:['Flight controls with checkpoints and scoring','Save game and an access-key gate','Settings, main menu and in-game HUD'],note:'Some assets supplied by the client.'},
+ {img:'plane.jpg',alt:'Flight game corridor with score and energy HUD',tag:'Flight',title:'Plane Game',video:'https://youtu.be/lc6eGn_i898',meta:['8 days','2022'],pts:['Flight controls with checkpoints and scoring','Save game and an access-key gate','Settings, main menu and in-game HUD'],note:'Some assets supplied by the client.'},
  {img:'zombie.jpg',alt:'Third-person shooter with wave counter and control overlay',tag:'Shooter',title:'Zombie Shooter',meta:['Personal project'],pts:['Zombie AI in timed waves with score and kills','Firearms with ADS, fire modes and inventory','Third-person locomotion on ALS v4']},
  {img:'controlrig.jpg',alt:'Control rig stretching a mannequin arm to a target',tag:'UEFN · Animation',title:'Arms Stretching Control Rig',meta:['7 days','2024'],pts:['UEFN control rig that stretches the arms toward the hands','Hands can lock onto an object in the world']},
  {img:'interactive-ui.jpg',alt:'3D widget pointing a label at a target object',tag:'UI',title:'Interactive 3D Widget',meta:['5 days','2023'],pts:['World-space label attached to any object','Text position computed from camera angle and distance']}
@@ -226,7 +233,7 @@ const skills=[
  ['Animation','Retargeting, Control Rig, animation blueprints and Motion Matching.'],
  ['UEFN and visuals','UEFN, materials, landscapes, graphics settings and MetaHumans.']
 ];
-document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div class="shot"><img loading="lazy" src="img/${esc(p.img)}" alt="${esc(p.alt)}"></div><div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><div class="meta">${p.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.note?`<p class="note">${esc(p.note)}</p>`:''}</div></article>`).join('');
+document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div class="shot"><img loading="lazy" src="img/${esc(p.img)}" alt="${esc(p.alt)}"></div><div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><div class="meta">${p.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.video?`<a class="vid" href="${esc(p.video)}">Watch the video</a>`:''}${p.note?`<p class="note">${esc(p.note)}</p>`:''}</div></article>`).join('');
 document.getElementById('sys').innerHTML=systems.map(([y,t,d])=>`<div class="row"><span class="yr">${esc(y)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 document.getElementById('skills').innerHTML=skills.map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 const shots=[['pidr-forest.jpg','Armed player in a forest with ammo counter, health bar and zone minimap'],['pidr-lobby.jpg','Lobby with store, inventory, settings and map select'],['pidr-map.jpg','Overhead view of the island battle royale map'],['pidr-vehicles.jpg','Parked vehicles ready to drive, with weapon HUD'],['pidr-interior.jpg','Lit interior corridor inside a map building'],['pidr-settings.jpg','Settings menu with sensitivity sliders per scope']];
