@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohammed Alzari portfolio</title>
+<title>Mohammed, Unreal Engine developer</title>
 <meta name="claude:search" content="A one-page portfolio for a freelance Unreal Engine developer. It shows client game projects, a personal battle royale game gallery as large screenshots with the systems built for each, a list of recent gameplay systems, skills, rates and contact details. Dark game-screenshot hero with a clean light body, like a developer showreel page.">
 <meta name="description" content="Freelance Unreal Engine developer: gameplay systems in C++ and Blueprints, UI, animation, multiplayer and UEFN.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,6 +95,7 @@ nav a.l:hover{color:var(--ink)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
 .contact p{color:#c4c5c1;max-width:44ch}
 .mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.ch{display:inline-block;min-width:5.5em;color:#9fa09c;font-size:14px}
 .mail code{font:500 17px Inter,sans-serif;overflow-wrap:anywhere}
 .links{display:grid;gap:0}
 .links a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.18);text-decoration:none;font-weight:600}
@@ -109,7 +110,7 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top">Mohammed Alzari</a>
+  <a class="brand" href="#top">Mohammed</a>
   <a class="l" href="#work">Work</a>
   <a class="l" href="#pidr">PIDR</a>
   <a class="l" href="#systems">Systems</a>
@@ -122,12 +123,12 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
   <div class="in band"><div class="wrap">
     <h1>Unreal Engine gameplay systems, built to ship.</h1>
     <p class="lede">Freelance Unreal developer. I build vehicles, weapons, AI, UI and multiplayer in C++ and Blueprints, with documented agreements and work synced to GitHub.</p>
-    <div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#work">See the work</a></div>
+    <div class="cta"><a class="btn" href="#contact">DM me on Discord</a><a class="btn ghost" href="#work">See the work</a></div>
     <div class="stats">
       <div><b>6+</b><span>years in Unreal</span></div>
       <div><b>60+</b><span>jobs delivered</span></div>
       <div><b>28+</b><span>clients</span></div>
-      <div><b>$30</b><span>per hour</span></div>
+      <div><b>$25</b><span>per hour</span></div>
     </div>
   </div></div>
 </header>
@@ -167,7 +168,7 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
 <section class="band alt" id="rates"><div class="wrap terms">
   <div>
     <h2>Rates</h2>
-    <p class="rate">$30<small>/hour</small></p>
+    <p class="rate">$25<small>/hour</small></p>
     <p style="color:var(--dim);margin:8px 0 0">Fixed-price quotes for scoped systems. Payment via PayPal, half before and half on delivery for fixed jobs.</p>
   </div>
   <ol>
@@ -181,16 +182,18 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <h2>Have a system that needs building?</h2>
-    <p>Send a short description of your project and what you need. I usually reply within a day.</p>
-    <div class="mail"><code id="email">md.alzari.business@gmail.com</code><button class="btn" id="copy" type="button">Copy email</button><a class="btn ghost" href="mailto:md.alzari.business@gmail.com">Email me</a></div>
+    <p>Send me a DM on Discord with a short description of your project and what you need. Email works too.</p>
+    <div class="mail"><span class="ch">Discord</span><code id="discord">md.alzari</code><button class="btn" data-copy="discord" type="button">Copy username</button></div>
+    <div class="mail"><span class="ch">Email</span><code id="email">md.alzari.business@gmail.com</code><button class="btn ghost" data-copy="email" type="button">Copy email</button></div>
   </div>
   <div class="links">
-    <a href="https://github.com/md-alzari">GitHub <span>md-alzari</span></a>
+    <a href="https://github.com/md-alzari">GitHub <span>Code and tools</span></a>
     <a href="https://fab.com/sellers/NovaElectron">Fab store <span>NovaElectron</span></a>
-    <a href="https://dev.epicgames.com/community/profile/nmPw/md.alzari">Epic Developer Community <span>md.alzari</span></a>
+    <a href="https://dev.epicgames.com/community/profile/nmPw/md.alzari">Epic Developer Community <span>Profile</span></a>
+    <a href="https://discord.com/app">Discord <span>md.alzari</span></a>
   </div>
 </div></section>
-<footer><div class="wrap">Mohammed Alzari · Unreal Engine developer · Alexandria, Egypt · Remote</div></footer>
+<footer><div class="wrap">Mohammed · Unreal Engine developer · Alexandria, Egypt · Remote</div></footer>
 
 <script>
 {
@@ -230,8 +233,7 @@ const shots=[['pidr-forest.jpg','Armed player in a forest with ammo counter, hea
 const gm=document.getElementById('gmain'),th=document.getElementById('thumbs');
 th.innerHTML=shots.map(([f,a],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(a)}" data-i="${i}"><img loading="lazy" src="img/${esc(f)}" alt=""></button>`).join('');
 th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [f,a]=shots[+b.dataset.i];gm.src='img/'+f;gm.alt=a;th.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
-const copy=document.getElementById('copy');
-copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('email').textContent);copy.textContent='Copied';}catch(e){copy.textContent='Select the address to copy';}setTimeout(()=>{copy.textContent='Copy email';},1600);});
+document.querySelectorAll('[data-copy]').forEach(btn=>{const label=btn.textContent;btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);btn.textContent='Copied';}catch(e){btn.textContent='Select it to copy';}setTimeout(()=>{btn.textContent=label;},1600);});});
 }
 </script>
 </body>
