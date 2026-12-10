@@ -55,6 +55,11 @@ nav a.l:hover{color:var(--ink)}
 .proj:nth-child(even) .shot{order:2}
 .shot{border-radius:6px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
 .shot img{width:100%;height:100%;object-fit:cover}
+.shot{position:relative}.slides img{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}.slides img.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:1}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(0,0,0,.35);cursor:pointer}
+.dots button[aria-current="true"]{background:#fff;width:20px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.slides img{transition:none}}
 .meta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin:10px 0 14px}
 .meta span{white-space:nowrap}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red)}
@@ -233,14 +238,14 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const projects=[
- {img:'race-drift.jpg',alt:'Race game tuning and drift gameplay',tag:'Racing · PC and mobile',title:'Race Game',video:'https://youtu.be/pVWY7Y2pdOg',meta:['23 days','2022'],pts:['Vehicle physics with a dedicated drift mode and race AI','Tuning garage: body parts, colours and stickers','Full menu flow, graphics settings and mobile touch controls'],note:'Most art assets supplied by the client.'},
- {img:'metahuman.jpg',alt:'MetaHuman character editor with face and body sliders',tag:'Character systems',title:'MetaHuman Character Customization',video:'https://youtu.be/ZxH6s2SeueM',meta:['16 days','2023'],pts:['Per-bone size sliders for face and body','Hair style swapping and hair material colour','Orbit camera tuned for the customization menu'],note:'Some UI assets supplied by the client.'},
- {img:'pipe.jpg',alt:'Pipe building system connecting spline pipes between sockets',tag:'Building tools',title:'Pipe Creator',meta:['2022 to 2023'],pts:['Spline-mesh pipes that route cleanly in full 3D','Sockets the player places and links together','Spawn, move, rotate and release controls with debug view']},
- {img:'fighting.jpg',alt:'Two fighters mid-combat with health and stamina bars',tag:'Combat',title:'Fighting Game',meta:['2022 to 2023'],pts:['Combo system with finishing moves','Character select, health and round timer HUD','Main menu, settings and finish screen'],note:'Prototype stage; art assets supplied by the client.'},
- {img:'plane.jpg',alt:'Flight game corridor with score and energy HUD',tag:'Flight',title:'Plane Game',video:'https://youtu.be/lc6eGn_i898',meta:['8 days','2022'],pts:['Flight controls with checkpoints and scoring','Save game and an access-key gate','Settings, main menu and in-game HUD'],note:'Some assets supplied by the client.'},
- {img:'zombie.jpg',alt:'Third-person shooter with wave counter and control overlay',tag:'Shooter',title:'Zombie Shooter',meta:['Personal project'],pts:['Zombie AI in timed waves with score and kills','Firearms with ADS, fire modes and inventory','Third-person locomotion on ALS v4']},
- {img:'controlrig.jpg',alt:'Control rig stretching a mannequin arm to a target',tag:'UEFN · Animation',title:'Arms Stretching Control Rig',meta:['7 days','2024'],pts:['UEFN control rig that stretches the arms toward the hands','Hands can lock onto an object in the world']},
- {img:'interactive-ui.jpg',alt:'3D widget pointing a label at a target object',tag:'UI',title:'Interactive 3D Widget',meta:['5 days','2023'],pts:['World-space label attached to any object','Text position computed from camera angle and distance']}
+ {imgs:['race-drift.jpg','race-start.jpg','race-tuning.jpg','race-body.jpg','race-stickers.jpg','race-mobile.jpg'],alt:'Race game tuning and drift gameplay',tag:'Racing · PC and mobile',title:'Race Game',video:'https://youtu.be/pVWY7Y2pdOg',meta:['23 days','2022'],pts:['Vehicle physics with a dedicated drift mode and race AI','Tuning garage: body parts, colours and stickers','Full menu flow, graphics settings and mobile touch controls'],note:'Most art assets supplied by the client.'},
+ {imgs:['metahuman.jpg','mh-scale.jpg','mh-color.jpg'],alt:'MetaHuman character editor with face and body sliders',tag:'Character systems',title:'MetaHuman Character Customization',video:'https://youtu.be/ZxH6s2SeueM',meta:['16 days','2023'],pts:['Per-bone size sliders for face and body','Hair style swapping and hair material colour','Orbit camera tuned for the customization menu'],note:'Some UI assets supplied by the client.'},
+ {imgs:['pipe.jpg','pipe-2.jpg'],alt:'Pipe building system connecting spline pipes between sockets',tag:'Building tools',title:'Pipe Creator',meta:['2022 to 2023'],pts:['Spline-mesh pipes that route cleanly in full 3D','Sockets the player places and links together','Spawn, move, rotate and release controls with debug view']},
+ {imgs:['fighting.jpg','fight-hud.jpg'],alt:'Two fighters mid-combat with health and stamina bars',tag:'Combat',title:'Fighting Game',meta:['2022 to 2023'],pts:['Combo system with finishing moves','Character select, health and round timer HUD','Main menu, settings and finish screen'],note:'Prototype stage; art assets supplied by the client.'},
+ {imgs:['plane.jpg','plane-run.jpg','plane-menu.jpg','plane-settings.jpg','plane-save.jpg'],alt:'Flight game corridor with score and energy HUD',tag:'Flight',title:'Plane Game',video:'https://youtu.be/lc6eGn_i898',meta:['8 days','2022'],pts:['Flight controls with checkpoints and scoring','Save game and an access-key gate','Settings, main menu and in-game HUD'],note:'Some assets supplied by the client.'},
+ {imgs:['zombie.jpg'],alt:'Third-person shooter with wave counter and control overlay',tag:'Shooter',title:'Zombie Shooter',meta:['Personal project'],pts:['Zombie AI in timed waves with score and kills','Firearms with ADS, fire modes and inventory','Third-person locomotion on ALS v4']},
+ {imgs:['controlrig.jpg','rig-handles.jpg','rig-grab.jpg'],alt:'Control rig stretching a mannequin arm to a target',tag:'UEFN · Animation',title:'Arms Stretching Control Rig',meta:['7 days','2024'],pts:['UEFN control rig that stretches the arms toward the hands','Hands can lock onto an object in the world']},
+ {imgs:['interactive-ui.jpg','ui-2.jpg'],alt:'3D widget pointing a label at a target object',tag:'UI',title:'Interactive 3D Widget',meta:['5 days','2023'],pts:['World-space label attached to any object','Text position computed from camera angle and distance']}
 ];
 const systems=[
  ['2024 to 2025','Foliage interaction in C++','Skeletal-mesh foliage that bends to players, rebuilt in C++ with multiplayer replication, PCG support and interaction sound.'],
@@ -260,7 +265,15 @@ const skills=[
  ['Animation','Retargeting, Control Rig, animation blueprints and Motion Matching.'],
  ['UEFN and visuals','UEFN, materials, landscapes, graphics settings and MetaHumans.']
 ];
-document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div class="shot"><img loading="lazy" src="img/${esc(p.img)}" alt="${esc(p.alt)}"></div><div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><div class="meta">${p.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.video?`<a class="vid" href="${esc(p.video)}">Watch the video</a>`:''}${p.note?`<p class="note">${esc(p.note)}</p>`:''}</div></article>`).join('');
+document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div class="shot${p.imgs.length>1?' slides':''}">${p.imgs.map((f,i)=>`<img loading="lazy" src="img/${esc(f)}" alt="${i?'':esc(p.alt)}"${i?' aria-hidden="true"':' class="on"'}>`).join('')}${p.imgs.length>1?`<div class="dots">${p.imgs.map((f,i)=>`<button type="button" aria-label="Screenshot ${i+1} of ${p.imgs.length}"${i?'':' aria-current="true"'}></button>`).join('')}</div>`:''}</div><div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><div class="meta">${p.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.video?`<a class="vid" href="${esc(p.video)}">Watch the video</a>`:''}${p.note?`<p class="note">${esc(p.note)}</p>`:''}</div></article>`).join('');
+document.querySelectorAll('.slides').forEach(box=>{const im=[...box.querySelectorAll('img')],db=[...box.querySelectorAll('.dots button')];let i=0,t=null,vis=false,hov=false;
+const show=n=>{im[i].classList.remove('on');db[i].removeAttribute('aria-current');i=(n+im.length)%im.length;im[i].classList.add('on');db[i].setAttribute('aria-current','true');};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const run=()=>{clearInterval(t);t=null;if(vis&&!hov&&!still&&!document.hidden)t=setInterval(()=>show(i+1),3500);};
+db.forEach((b,n)=>b.addEventListener('click',()=>{show(n);run();}));
+box.addEventListener('mouseenter',()=>{hov=true;run();});box.addEventListener('mouseleave',()=>{hov=false;run();});
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)im.forEach(x=>x.loading='eager');run();},{threshold:.4}).observe(box);
+document.addEventListener('visibilitychange',run);});
 document.getElementById('sys').innerHTML=systems.map(([y,t,d])=>`<div class="row"><span class="yr">${esc(y)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 document.getElementById('skills').innerHTML=skills.map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 const shots=[['pidr-forest.jpg','Armed player in a forest with ammo counter, health bar and zone minimap'],['pidr-lobby.jpg','Lobby with store, inventory, settings and map select'],['pidr-map.jpg','Overhead view of the island battle royale map'],['pidr-vehicles.jpg','Parked vehicles ready to drive, with weapon HUD'],['pidr-interior.jpg','Lit interior corridor inside a map building'],['pidr-settings.jpg','Settings menu with sensitivity sliders per scope']];
