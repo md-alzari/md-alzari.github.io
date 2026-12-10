@@ -72,6 +72,12 @@ nav a.l:hover{color:var(--ink)}
 .nova{background:var(--red);color:#fff}
 .nova .tag{color:#fff;opacity:.85}
 .nova p{max-width:52ch;margin:10px 0 0;color:#fff;opacity:.92}
+.plugs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:8px}
+.plug{display:block;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:20px;color:#fff;text-decoration:none}
+.plug:hover{background:rgba(0,0,0,.28)}
+.plug h3{font-size:22px}
+.plug p{font-size:15px;margin:8px 0 12px}
+.plug span{font-weight:600;text-decoration:underline}
 .novagrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
 .nova .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 .nova .btn{background:#fff;color:#141416}
@@ -159,6 +165,10 @@ footer{background:#0b0c10;color:#8d8e8a;font-size:13px;padding:20px max(5vw,16px
   <div class="cta">
     <a class="btn" href="https://fab.com/sellers/NovaElectron">Visit the Fab store</a>
     <a class="btn ghost" href="https://discord.gg/Ka3EqJcPq5">Get support on Discord</a>
+  </div>
+  <div class="plugs">
+    <a class="plug" href="https://www.fab.com/listings/a39dd184-a489-49ed-a682-a9e2b21ce1f0"><h3>Smart Inventory System</h3><p>Server-authoritative inventory and equipment for Blueprints and C++: data-driven items, grid and Tetris-style layouts, equip and swap with animations, looting, crafting, saving and CommonUI drag-and-drop widgets.</p><span>View on Fab</span></a>
+    <a class="plug" href="https://www.fab.com/listings/94ec9776-2eda-40b0-a4a4-0cbe439e4fa3"><h3>Smart Modular UI</h3><p>Builds on Common UI with runtime styling from Data Assets and Gameplay Tags, tag-based menu stacks, ready-made settings menus, compass, radar and world markers, plus pop-ups, notifications and chat.</p><span>View on Fab</span></a>
   </div>
 </div></section>
 
