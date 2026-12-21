@@ -74,6 +74,7 @@ nav a.l:hover{color:var(--ink)}
 .soc a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;color:var(--dim);border-radius:4px}
 .soc a:hover{color:var(--ink);background:var(--panel)}
 .soc svg{width:20px;height:20px}
+@media(max-width:430px){.soc a{width:33px}}
 .tt{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;color:var(--dim);cursor:pointer}
 .tt:hover{color:var(--ink);background:var(--panel)}
 .tt svg{width:20px;height:20px}
@@ -121,6 +122,9 @@ nav a.l:hover{color:var(--ink)}
 .row .yr{font:700 15px 'Chakra Petch',sans-serif;color:var(--red);white-space:nowrap;padding-top:2px}
 .row h3{font-size:19px;line-height:1.25}
 .row p{grid-column:2;margin:0;color:var(--dim);font-size:15px}
+.tl{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.tl .row{grid-template-columns:minmax(0,1fr);align-content:start}
+.tl .row p{grid-column:1}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:6px;padding:20px}
 .card h3{font-size:19px;margin-bottom:8px}
@@ -158,7 +162,7 @@ footer{background:var(--deep);color:var(--dim);font-size:13px;padding:20px max(5
   <a class="l" href="#pidr">PIDR</a>
   <a class="l" href="#systems">Systems</a>
   <a class="l" href="#rates">Rates</a>
-  <div class="soc"><a href="https://www.youtube.com/@md.alzari" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="var(--bg)"/></svg></a><a href="https://github.com/md-alzari" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a href="https://dev.epicgames.com/community/profile/nmPw/md.alzari" aria-label="Epic Developer Community" title="Epic Developer Community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v15l-7 5-7-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 7h-5v7h5M9.5 10.5h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a href="https://instagram.com/md.alzari" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://x.com/md__alzari" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a></div>
+  <div class="soc"><a href="https://www.youtube.com/@md.alzari" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="var(--bg)"/></svg></a><a href="https://github.com/md-alzari" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a href="https://www.linkedin.com/in/md-alzari/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="M7.6 10.5V17M11.3 17v-6.5M11.3 13.4c0-3.6 5.2-3.9 5.2 0V17" fill="none" stroke="var(--bg)" stroke-width="2"/><circle cx="7.6" cy="7.4" r="1.25" fill="var(--bg)"/></svg></a><a href="https://dev.epicgames.com/community/profile/nmPw/md.alzari" aria-label="Epic Developer Community" title="Epic Developer Community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v15l-7 5-7-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 7h-5v7h5M9.5 10.5h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a href="https://instagram.com/md.alzari" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://x.com/md__alzari" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a></div>
   <button class="tt" id="tt" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <a class="btn" href="#contact">Contact</a>
 </div></nav>
@@ -200,7 +204,7 @@ footer{background:var(--deep);color:var(--dim);font-size:13px;padding:20px max(5
 </div></section>
 
 <section class="band own" id="pidr"><div class="wrap">
-  <div class="head"><h2>Before freelancing: PIDR</h2><p>My own multiplayer battle royale, a third-person shooter I built solo over about three years while learning Unreal. Most of my gameplay toolkit comes from it.</p></div>
+  <div class="head"><h2>Before freelancing: PIDR</h2><p>My own multiplayer battle royale, a third-person shooter I built solo from around December 2020 to August 2022 while learning Unreal. Most of my gameplay toolkit comes from it.</p></div>
   <div class="gal">
     <div class="main shot"><img id="gmain" src="img/pidr-forest.jpg" alt="Armed player in a forest with ammo counter, health bar and zone minimap"></div>
     <div class="side">
@@ -214,6 +218,16 @@ footer{background:var(--deep);color:var(--dim);font-size:13px;padding:20px max(5
       <div class="thumbs" id="thumbs"></div>
       <a class="vid" href="https://youtu.be/bS7Byl9GhfY">Watch the gameplay video</a>
     </div>
+  </div>
+</div></section>
+
+<section class="band" id="timeline"><div class="wrap">
+  <div class="head"><h2>Timeline</h2></div>
+  <div class="sys tl">
+    <div class="row"><span class="yr">Around Dec 2020 to Aug 2022</span><h3>PIDR</h3><p>My own multiplayer battle royale, built solo.</p></div>
+    <div class="row"><span class="yr">Sep 2022 to present</span><h3>Freelance Unreal developer</h3><p>Client work on gameplay systems, UI and multiplayer.</p></div>
+    <div class="row"><span class="yr">Nov 2023</span><h3>First Marketplace product</h3><p>The start of my own published Unreal Engine plugins.</p></div>
+    <div class="row"><span class="yr">Nov 2023 to present</span><h3>Alexandria University</h3><p>Studying at the Faculty of Commerce.</p></div>
   </div>
 </div></section>
 
