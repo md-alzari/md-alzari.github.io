@@ -6,6 +6,15 @@
 <title>Mohammed, Unreal Engine developer</title>
 <meta name="claude:search" content="A one-page portfolio for a freelance Unreal Engine developer. It shows client game projects, a personal battle royale game gallery as large screenshots with the systems built for each, a list of recent gameplay systems, skills, rates and contact details. Dark game-screenshot hero with a clean light body, like a developer showreel page.">
 <meta name="description" content="Freelance Unreal Engine developer: gameplay systems in C++ and Blueprints, UI, animation, multiplayer and UEFN.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://md-alzari.github.io/">
+<meta property="og:title" content="Mohammed, Unreal Engine developer">
+<meta property="og:description" content="Freelance Unreal Engine developer: gameplay systems in C++ and Blueprints, UI, animation, multiplayer and UEFN.">
+<meta property="og:image" content="https://md-alzari.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +62,7 @@ nav a.l:hover{color:var(--ink)}
 .head p{color:var(--dim);max-width:52ch;margin:0}
 .proj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding-block:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
 .proj:nth-child(even) .shot{order:2}
+@media(min-width:761px){.proj:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 .shot{border-radius:6px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot{position:relative}.slides img{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}.slides img.on{opacity:1}
@@ -74,7 +84,7 @@ nav a.l:hover{color:var(--ink)}
 .soc a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;color:var(--dim);border-radius:4px}
 .soc a:hover{color:var(--ink);background:var(--panel)}
 .soc svg{width:20px;height:20px}
-@media(max-width:430px){.soc a{width:33px}}
+@media(max-width:480px){nav .wrap{gap:8px;flex-wrap:nowrap}nav .btn{display:none}nav .brand{font-size:17px}.soc{gap:0}.soc a{width:28px}}
 .tt{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;color:var(--dim);cursor:pointer}
 .tt:hover{color:var(--ink);background:var(--panel)}
 .tt svg{width:20px;height:20px}
@@ -90,6 +100,7 @@ nav a.l:hover{color:var(--ink)}
 .plug .shot{margin-bottom:16px;border-radius:4px}
 .plug h3,.plug p,.plug a{margin-inline:6px}
 .plug h3{font-size:22px}
+.plug a+a{margin-left:14px}
 .plug p{font-size:15px;margin:8px 6px 12px}
 .plug a{font-weight:600;color:inherit;text-decoration:underline;display:inline-block}
 .soonwrap{grid-column:1/-1;margin-top:28px}
@@ -193,8 +204,8 @@ footer{background:var(--deep);color:var(--dim);font-size:13px;padding:20px max(5
     <a class="btn ghost" href="https://discord.gg/Ka3EqJcPq5">Get support on Discord</a>
   </div>
   <div class="plugs">
-    <div class="plug"><div class="shot slides"><img loading="lazy" src="img/sis-1.jpg" alt="Smart Inventory System store images: backpack grid, item fragments, layouts, equipment, drag and drop UI, multiplayer" class="on"><img loading="lazy" src="img/sis-2.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-3.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-4.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-5.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-6.jpg" alt="" aria-hidden="true"><div class="dots"><button type="button" aria-label="Image 1 of 6" aria-current="true"></button><button type="button" aria-label="Image 2 of 6"></button><button type="button" aria-label="Image 3 of 6"></button><button type="button" aria-label="Image 4 of 6"></button><button type="button" aria-label="Image 5 of 6"></button><button type="button" aria-label="Image 6 of 6"></button></div></div><h3>Smart Inventory System</h3><p>Server-authoritative inventory and equipment for Blueprints and C++: data-driven items, grid and Tetris-style layouts, equip and swap with animations, looting, crafting, saving and CommonUI drag-and-drop widgets.</p><a href="https://fab.com/s/9fc6afdf5791">View on Fab</a></div>
-    <div class="plug"><div class="shot slides"><img loading="lazy" src="img/smui-1.jpg" alt="Smart Modular UI store images: settings, widgets, graphics menu, loading screens, platforms" class="on"><img loading="lazy" src="img/smui-2.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-3.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-4.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-5.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-6.jpg" alt="" aria-hidden="true"><div class="dots"><button type="button" aria-label="Image 1 of 6" aria-current="true"></button><button type="button" aria-label="Image 2 of 6"></button><button type="button" aria-label="Image 3 of 6"></button><button type="button" aria-label="Image 4 of 6"></button><button type="button" aria-label="Image 5 of 6"></button><button type="button" aria-label="Image 6 of 6"></button></div></div><h3>Smart Modular UI</h3><p>Builds on Common UI with runtime styling from Data Assets and Gameplay Tags, tag-based menu stacks, ready-made settings menus, loading screens, pop-ups and notifications.</p><a href="https://fab.com/s/45b80a6e0a1c">View on Fab</a></div>
+    <div class="plug"><div class="shot slides"><img loading="lazy" src="img/sis-1.jpg" alt="Smart Inventory System store images: backpack grid, item fragments, layouts, equipment, drag and drop UI, multiplayer" class="on"><img loading="lazy" src="img/sis-2.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-3.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-4.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-5.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/sis-6.jpg" alt="" aria-hidden="true"><div class="dots"><button type="button" aria-label="Image 1 of 6" aria-current="true"></button><button type="button" aria-label="Image 2 of 6"></button><button type="button" aria-label="Image 3 of 6"></button><button type="button" aria-label="Image 4 of 6"></button><button type="button" aria-label="Image 5 of 6"></button><button type="button" aria-label="Image 6 of 6"></button></div></div><h3>Smart Inventory System</h3><p>Server-authoritative inventory and equipment for Blueprints and C++: data-driven items, grid and Tetris-style layouts, equip and swap with animations, looting, crafting, saving and CommonUI drag-and-drop widgets.</p><a href="https://fab.com/s/9fc6afdf5791">View on Fab</a><a href="https://youtu.be/YTz2_b347zY">Watch the demo</a></div>
+    <div class="plug"><div class="shot slides"><img loading="lazy" src="img/smui-1.jpg" alt="Smart Modular UI store images: settings, widgets, graphics menu, loading screens, platforms" class="on"><img loading="lazy" src="img/smui-2.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-3.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-4.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-5.jpg" alt="" aria-hidden="true"><img loading="lazy" src="img/smui-6.jpg" alt="" aria-hidden="true"><div class="dots"><button type="button" aria-label="Image 1 of 6" aria-current="true"></button><button type="button" aria-label="Image 2 of 6"></button><button type="button" aria-label="Image 3 of 6"></button><button type="button" aria-label="Image 4 of 6"></button><button type="button" aria-label="Image 5 of 6"></button><button type="button" aria-label="Image 6 of 6"></button></div></div><h3>Smart Modular UI</h3><p>Builds on Common UI with runtime styling from Data Assets and Gameplay Tags, tag-based menu stacks, ready-made settings menus, loading screens, pop-ups and notifications.</p><a href="https://fab.com/s/45b80a6e0a1c">View on Fab</a><a href="https://youtu.be/kbQde60tz2w">Watch the demo</a></div>
   </div><div class="soonwrap"><h3 class="soonh">Coming soon</h3><div class="soongrid"><div class="soon"><img loading="lazy" src="img/soon-eos.jpg" alt=""><div><span>Coming soon</span><h4>Smart EOS</h4><p>Login, sessions, invites, friends and dedicated servers, ready to use.</p></div></div><div class="soon"><img loading="lazy" src="img/soon-eos-interfaces.jpg" alt=""><div><span>Coming soon</span><h4>Smart EOS Interfaces</h4><p>Every EOS and engine online interface as async Blueprint nodes, events and logs.</p></div></div><div class="soon"><img loading="lazy" src="img/soon-eos-systems.jpg" alt=""><div><span>Coming soon</span><h4>Smart EOS Systems</h4><p>Party, matchmaking, chat, voice, stats and store, each as its own module.</p></div></div></div></div>
 </div></section>
 
